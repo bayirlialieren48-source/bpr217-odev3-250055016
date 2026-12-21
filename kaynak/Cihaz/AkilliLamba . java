@@ -1,0 +1,31 @@
+package cihaz;
+
+import hata.GecersizDegerException;
+
+public class AkilliLamba extends Cihaz {
+    private int parlaklik = 50;
+
+    public AkilliLamba(String seriNo, String ad, int gucTuketimi) {
+        super(seriNo, ad, "Genel", gucTuketimi);
+    }
+
+    public AkilliLamba(String seriNo, String ad, String oda, int gucTuketimi) {
+        super(seriNo, ad, oda, gucTuketimi);
+    }
+
+    public int getParlaklik() {
+        return parlaklik;
+    }
+
+    public void setParlaklik(int parlaklik) throws GecersizDegerException {
+        if (parlaklik < 0 || parlaklik > 100) {
+            throw new GecersizDegerException("Parlaklık 0-100 arasında olmalıdır.");
+        }
+        this.parlaklik = parlaklik;
+    }
+
+    @Override
+    public String cihazTuru() {
+        return "Akıllı Lamba";
+    }
+}
